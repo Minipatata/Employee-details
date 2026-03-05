@@ -1,0 +1,20 @@
+#Write a program to create a parent class Person (attributes - name, idnumber) 
+# with a method display to display the attributes. 
+# Create a child class Employee (attributes - name, idnumber, salary, post). 
+# Access the attributes of parent class in child class. 
+# Then, create an object for child class and call the display method to display 
+# the name and idnumber.
+class Person:
+    def __init__(self,name,idnumber):
+        self.name=name
+        self.idnumber=idnumber
+    def display(self):
+        print(self.name)
+        print(self.idnumber)
+class Employee(Person):
+    def __init__(self,name,idnumber,salary,post):
+        self.salary=salary
+        self.post=post
+        Person.__init__(self,name,idnumber)
+p=Employee("Buddy","0001500",1500000,"Boss")
+p.display()
